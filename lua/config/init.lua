@@ -10,4 +10,7 @@ if shell.code == 0 then
   end
 end
 
-
+-- map option to meta for neovide
+if vim.g.neovide then
+  vim.g.neovide_input_macos_option_key_is_meta = "both"
+end

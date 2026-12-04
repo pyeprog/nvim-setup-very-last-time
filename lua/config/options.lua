@@ -16,3 +16,5 @@ vim.opt.signcolumn = "yes"
 vim.schedule(function()
   vim.o.clipboard = 'unnamedplus'
 end)
+
+vim.opt.guicursor:append("t:ver25-TermCursor")

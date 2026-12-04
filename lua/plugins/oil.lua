@@ -10,9 +10,9 @@ return {
       -- See :help oil-columns
       columns = {
         "icon",
-        "permissions",
-        "size",
-        "mtime",
+        -- "permissions",
+        -- "size",
+        -- "mtime",
       },
       -- Buffer-local options to use for oil buffers
       buf_options = {
@@ -78,9 +78,20 @@ return {
         ["gx"] = "actions.open_external",
         ["g."] = { "actions.toggle_hidden", mode = "n" },
         ["g\\"] = { "actions.toggle_trash", mode = "n" },
+        ["gd"] = {
+          desc = "Toggle file detail view",
+          callback = function()
+            detail = not detail
+            if detail then
+              require("oil").set_columns({ "icon", "permissions", "size", "mtime" })
+            else
+              require("oil").set_columns({ "icon" })
+            end
+          end,
+        },
         ["<leader>ff"] = {
             function()
-                require("telescope.builtin").find_files({
+                require("config.fd_files")({
                     cwd = require("oil").get_current_dir()
                 })
             end,
